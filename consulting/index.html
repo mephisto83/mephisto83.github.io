@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Andrew Porter — Consulting</title>
-  <meta name="description" content="I turn research ideas into working software — custom web apps, teaching platforms, and AI orchestration systems. Rates, client work, and how to start.">
+  <meta name="description" content="I turn research ideas into working software — custom web apps, teaching platforms, and AI orchestration systems. Consulting services, project examples, and rates.">
   <meta property="og:title" content="Andrew Porter — Research ideas into working software">
   <meta property="og:description" content="Custom web apps, teaching platforms, and AI orchestration systems. See client work and rates.">
   <meta property="og:type" content="website">
@@ -80,23 +80,6 @@
     .card p { color: var(--muted); font-size: 15px; }
     .card ul { list-style: none; margin-top: 14px; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
     .card li::before { content: "→ "; color: var(--accent); }
-
-    /* Case studies */
-    .case { display: grid; gap: 24px; grid-template-columns: 1fr; margin-top: 40px; align-items: start; }
-    @media (min-width: 860px) {
-      .case { grid-template-columns: 1.15fr 1fr; gap: 40px; }
-      .case:nth-of-type(even) .shot { order: 2; }
-    }
-    .shot { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #fff; aspect-ratio: 16 / 10; }
-    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
-    .case .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent); border: 1px solid rgba(200,255,0,.35); border-radius: 999px; padding: 3px 10px; margin-bottom: 12px; }
-    .case h3 { font-size: 26px; margin-bottom: 10px; }
-    .case p { color: var(--muted); margin-bottom: 12px; }
-    .case dl { display: grid; grid-template-columns: 88px 1fr; gap: 6px 12px; font-size: 14px; margin: 16px 0; }
-    .case dt { color: var(--faint); }
-    .case dd { color: var(--ink); }
-    .live { font-size: 14px; color: var(--muted); }
-    .live a { color: var(--ink); }
 
     /* Rates */
     .rates { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 32px; }
@@ -204,57 +187,22 @@
 
   <section id="work">
     <div class="wrap">
-      <p class="kicker">Client work</p>
-      <h2>Recent projects</h2>
-      <p class="lede">These platforms are private to each client's users, so the live links lead to a sign-in page. The screenshots show what's behind it.</p>
-
-      <article class="case">
-        <div class="shot"><img src="img/life-cycle-explorer.webp" alt="Life Cycle Explorer: a character's profile page with a portrait, life-stage narrative, and identity details" width="1400" height="746" loading="lazy"></div>
-        <div>
-          <span class="tag">Graduate psychology course · 2026</span>
-          <h3>Life Cycle Explorer</h3>
-          <p>A professor wanted students to study human development across the whole lifespan through realistic people, grounded in the research she teaches.</p>
-          <p>Instructors generate fictional people and follow them through 13 life stages, from before birth to very old age, each with a narrative, portrait, supporting cast, and diary. Students talk with their assigned characters.</p>
-          <dl>
-            <dt>AI</dt><dd>Claude for text, Gemini for portraits; provider and model switchable from the admin panel</dd>
-            <dt>Access</dt><dd>Invite-only roster, student groups, per-character visibility, daily usage credits</dd>
-            <dt>Stack</dt><dd>React, TypeScript, Firebase, Cloud Functions</dd>
-          </dl>
-          <p class="live">🔒 <a href="https://life-cycle-explorer.web.app/" target="_blank" rel="noopener">life-cycle-explorer.web.app ↗</a> · sign-in required</p>
-        </div>
-      </article>
-
-      <article class="case">
-        <div class="shot"><img src="img/client-profile-case-study.webp" alt="Client Profile Case Study: facilitator dashboard with enrolled users, client sheets, traits, and classes" width="1400" height="746" loading="lazy"></div>
-        <div>
-          <span class="tag">Counseling education</span>
-          <h3>Client Profile Case Study®</h3>
-          <p>Counseling programs needed a structured way for students to build realistic client case studies.</p>
-          <p>Facilitators build assignments from a drag-and-drop question bank; students complete multidimensional client profiles; the system produces polished PDF reports.</p>
-          <dl>
-            <dt>Access</dt><dd>Admin, facilitator, and student roles; Google and email-link sign-in</dd>
-            <dt>Extras</dt><dd>PDF generation, AI-assisted content, accessibility-focused UI</dd>
-            <dt>Stack</dt><dd>React, TypeScript, Firebase</dd>
-          </dl>
-          <p class="live">🔒 <a href="https://clientprofilecasestudy.web.app/login" target="_blank" rel="noopener">clientprofilecasestudy.web.app ↗</a> · sign-in required</p>
-        </div>
-      </article>
-
-      <article class="case">
-        <div class="shot"><img src="img/icanfeel.webp" alt="icanfeel.org: bilingual participant sign-in beside a painted 'How do you feel today?' artwork" width="1400" height="746" loading="lazy"></div>
-        <div>
-          <span class="tag">Arts &amp; wellbeing program</span>
-          <h3>icanfeel.org</h3>
-          <p>An arts program asking participants one question — <em>how do you feel today?</em> — needed a simple front door for participants and a real back office for the organizations running it.</p>
-          <p>Participants sign in with an ID in English or Spanish. Behind it, a multi-tenant platform lets each organization manage its artists, concept boards, and translated content.</p>
-          <dl>
-            <dt>Access</dt><dd>Organization-level isolation with role-based permissions</dd>
-            <dt>Extras</dt><dd>Bilingual content, collaborative concept boards, notifications</dd>
-            <dt>Stack</dt><dd>TypeScript, Firebase, Express</dd>
-          </dl>
-          <p class="live">🔒 <a href="https://icanfeel-7b1f4.web.app/" target="_blank" rel="noopener">icanfeel-7b1f4.web.app ↗</a> · participant ID required</p>
-        </div>
-      </article>
+      <h2>Recent client work</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Human development teaching tool</h3>
+          <p>Built an interactive way for graduate students to explore human development through fictional characters at different life stages.</p>
+        </article>
+        <article class="card">
+          <h3>Counseling education platform</h3>
+          <p>Built a web app that helps instructors create assignments and students practice developing and writing up case studies.</p>
+        </article>
+        <article class="card">
+          <h3>Community arts program</h3>
+          <p>Built a bilingual web experience that helps participants reflect on how they feel and lets program staff update educational materials.</p>
+        </article>
+      </div>
+      <p class="lede"><a href="../#work">See my latest public projects &#8599;</a></p>
     </div>
   </section>
 

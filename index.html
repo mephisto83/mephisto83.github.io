@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Andrew Porter — Staff Software Engineer &amp; AI Platform Architect</title>
-  <meta name="description" content="Staff-level platform engineer and AI architect. Nearly 20 years building enterprise SaaS, distributed systems, agent runtimes, developer platforms, production telemetry, and governed workflow automation. Former Square engineer." />
+  <meta name="description" content="Andrew Porter builds AI platforms and distributed systems. Explore public projects in computer vision, local networking, and developer tools." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,9 +13,6 @@
   <!-- GSAP + ScrollTrigger -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-
-  <!-- Marked.js for rendering markdown docs on demand -->
-  <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js" defer></script>
 
   <style>
     :root {
@@ -214,37 +211,18 @@
     }
     .section-sub { color: var(--muted); font-size: 15px; max-width: 44ch; line-height: 1.6; }
 
-    /* SHOWCASE SCROLL */
-    .showcase-scroll {
-      display: flex; gap: 20px; overflow-x: auto;
-      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-      padding: 0 24px 24px; cursor: grab;
+    .featured-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 16px;
     }
-    .showcase-scroll:active { cursor: grabbing; }
-    .showcase-scroll::-webkit-scrollbar { height: 0; }
-
     .project-card {
-      flex: 0 0 380px; scroll-snap-align: start;
-      border-radius: var(--radius); border: 1px solid var(--border);
-      background: var(--card-bg); overflow: hidden;
+      display: flex; border-radius: var(--radius); border: 1px solid var(--border);
+      background: var(--card-bg);
       transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s;
-      position: relative; cursor: pointer;
     }
-    .project-card:hover { transform: translateY(-6px); border-color: rgba(200,255,0,.2); }
-    .project-visual {
-      height: 220px;
-      background: linear-gradient(135deg, rgba(200,255,0,.08), rgba(123,97,255,.08));
-      position: relative; overflow: hidden; display: grid; place-items: center;
-    }
-    .project-visual img {
-      width: 100%; height: 100%; object-fit: cover;
-    }
-    .project-visual::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to bottom, transparent 50%, var(--card-bg));
-    }
-    .project-visual .project-icon { font-size: 48px; opacity: .6; }
-    .project-body { padding: 20px; }
+    .project-card:hover { transform: translateY(-3px); border-color: rgba(200,255,0,.2); }
+    .project-body { display: flex; flex-direction: column; padding: 24px; width: 100%; }
+    .project-actions { display: flex; flex-wrap: wrap; column-gap: 20px; margin-top: auto; }
     .project-tags { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .tag {
       font-size: 11px; padding: 5px 10px; border-radius: 999px;
@@ -263,69 +241,9 @@
     }
     .project-link:hover { gap: 10px; }
 
-    .score-badge {
-      position: absolute; top: 12px; right: 12px; z-index: 2;
-      background: rgba(0,0,0,.7); backdrop-filter: blur(8px);
-      border: 1px solid rgba(200,255,0,.3);
-      padding: 4px 10px; border-radius: 999px;
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 12px; font-weight: 700; color: var(--accent);
-    }
-
-    /* STATEMENT */
-    .statement { padding: 100px 24px; text-align: center; position: relative; }
-    .statement-text {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(36px, 6vw, 80px); font-weight: 700;
-      letter-spacing: -.04em; line-height: 1.0; max-width: 900px; margin: 0 auto;
-    }
-    .statement-text .highlight {
-      color: var(--accent); position: relative;
-    }
-    .statement-text .highlight::after {
-      content: ""; position: absolute; bottom: -.05em; left: 0;
-      width: 100%; height: 4px; background: var(--accent); border-radius: 2px; opacity: .3;
-    }
-    .statement-sub {
-      margin-top: 24px; color: var(--muted);
-      font-size: clamp(15px, 2vw, 18px); max-width: 60ch;
-      margin-left: auto; margin-right: auto; line-height: 1.6;
-    }
-
-    /* INFOGRAPHIC */
-    .infographic-section {
-      max-width: 900px; margin: 0 auto; padding: 40px 24px 80px;
-      text-align: center;
-    }
-    .infographic-section img {
-      width: 100%; border-radius: var(--radius);
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 60px rgba(0,0,0,.4);
-      transition: transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s;
-    }
-    .infographic-section img:hover {
-      transform: translateY(-6px) scale(1.01);
-      box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 40px rgba(200,255,0,.06);
-    }
-
-    /* STATS STRIP */
-    .stats-strip {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 1px; background: var(--border);
-      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    }
-    @media (max-width: 700px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
-    .stat { padding: 40px 24px; background: var(--bg); text-align: center; }
-    .stat-num {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(36px, 5vw, 56px); font-weight: 700;
-      letter-spacing: -.03em; color: var(--accent);
-    }
-    .stat-label { margin-top: 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
-
     /* SKILLS MATRIX */
     .skills-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
       gap: 16px;
     }
     .skill-card {
@@ -337,12 +255,8 @@
     .skill-card-header {
       display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
     }
-    .skill-card h4 {
+    .skill-card h3 {
       font-family: "Space Grotesk", sans-serif; font-size: 18px; font-weight: 600;
-    }
-    .skill-count {
-      font-size: 12px; color: var(--accent); padding: 4px 10px;
-      border-radius: 999px; border: 1px solid rgba(200,255,0,.2);
     }
     .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .skill-pill {
@@ -364,11 +278,7 @@
       display: flex; flex-direction: column;
     }
     .cap-card:hover { border-color: rgba(200,255,0,.18); transform: translateY(-3px); }
-    .cap-num {
-      font-family: "Space Grotesk", sans-serif; font-size: 12px; font-weight: 600;
-      letter-spacing: .12em; color: var(--accent); opacity: .75; margin-bottom: 12px;
-    }
-    .cap-card h4 {
+    .cap-card h3 {
       font-family: "Space Grotesk", sans-serif; font-size: 19px; font-weight: 600;
       line-height: 1.25; margin-bottom: 12px;
     }
@@ -381,27 +291,6 @@
       border: 1px solid var(--border); color: var(--muted);
       background: rgba(255,255,255,.02);
     }
-    .cap-note {
-      margin-top: 28px; padding: 20px 24px; border-radius: var(--radius);
-      border: 1px solid var(--border); border-left: 2px solid var(--accent);
-      background: rgba(200,255,0,.03); color: var(--muted);
-      font-size: 14px; line-height: 1.7;
-    }
-    .cap-note strong { color: var(--ink); font-weight: 600; }
-
-    /* ACHIEVEMENTS */
-    .achievements-list { list-style: none; }
-    .achievements-list li {
-      padding: 16px 0; border-bottom: 1px solid var(--border);
-      color: var(--muted); font-size: 15px; line-height: 1.6;
-      display: flex; gap: 12px; align-items: flex-start;
-    }
-    .achievements-list li::before {
-      content: ""; flex-shrink: 0;
-      width: 8px; height: 8px; margin-top: 8px;
-      border-radius: 50%; background: var(--accent);
-    }
-
     /* ALL PROJECTS GRID */
     .filter-bar {
       display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;
@@ -425,41 +314,23 @@
     .search-box::placeholder { color: rgba(240,240,240,.3); }
 
     .projects-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
       gap: 16px;
-      max-height: 1000px;
-      overflow: auto;
-      padding-bottom: 40px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(200,255,0,.2) transparent;
     }
-    .projects-grid::-webkit-scrollbar { width: 6px; }
-    .projects-grid::-webkit-scrollbar-track { background: transparent; }
-    .projects-grid::-webkit-scrollbar-thumb { background: rgba(200,255,0,.2); border-radius: 3px; }
     .mini-card {
-      padding: 20px; border-radius: var(--radius);
-      border: 1px solid var(--border); background: var(--card-bg);
-      transition: opacity .25s, transform .3s, border-color .3s; cursor: pointer; position: relative; overflow: hidden;
+      display: block; padding: 20px; border-radius: var(--radius); color: var(--ink);
+      text-decoration: none; border: 1px solid var(--border); background: var(--card-bg);
+      transition: transform .3s, border-color .3s;
     }
-    .mini-card:hover { border-color: rgba(200,255,0,.15); transform: translateY(-3px); }
-    .mini-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
-    .mini-card h4 {
+    .mini-card:hover { border-color: rgba(200,255,0,.25); transform: translateY(-3px); }
+    .mini-card h3 {
       font-family: "Space Grotesk", sans-serif;
       font-size: 16px; font-weight: 600; letter-spacing: -.02em;
-      line-height: 1.3;
-    }
-    .mini-score {
-      flex-shrink: 0; font-family: "Space Grotesk", sans-serif;
-      font-size: 13px; font-weight: 700; color: var(--accent);
-      padding: 2px 8px; border-radius: 999px;
-      border: 1px solid rgba(200,255,0,.2);
+      line-height: 1.3; margin-bottom: 8px;
     }
     .mini-card p { color: var(--muted); font-size: 13px; line-height: 1.5; margin-bottom: 12px; }
     .mini-card .mini-tech { display: flex; flex-wrap: wrap; gap: 5px; }
-    .mini-card .mini-tech span {
-      font-size: 10px; padding: 3px 8px; border-radius: 999px;
-      border: 1px solid var(--border); color: var(--muted);
-    }
+    .project-count { color: var(--muted); font-size: 13px; margin: 16px 0; }
 
     /* PROCESS */
     .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -516,82 +387,6 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     .lab-card:hover .lab-visit { text-decoration: underline; }
-
-    /* PROJECT DETAIL MODAL */
-    .modal-overlay {
-      display: none; position: fixed; inset: 0; z-index: 200;
-      background: rgba(0,0,0,.8); backdrop-filter: blur(10px);
-      overflow-y: auto; padding: 40px 20px;
-    }
-    .modal-overlay.open { display: flex; justify-content: center; align-items: flex-start; }
-    .modal {
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: var(--radius); max-width: 800px; width: 100%;
-      padding: 40px; position: relative; margin: auto;
-    }
-    .modal-close {
-      position: absolute; top: 16px; right: 16px;
-      background: none; border: 1px solid var(--border);
-      color: var(--muted); width: 36px; height: 36px;
-      border-radius: 50%; cursor: pointer; font-size: 18px;
-      display: grid; place-items: center; transition: all .2s;
-    }
-    .modal-close:hover { border-color: var(--accent); color: var(--accent); }
-    .modal h2 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 28px; font-weight: 700; margin-bottom: 8px;
-    }
-    .modal .modal-oneliner { color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
-    .modal .modal-meta {
-      display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;
-    }
-    .modal .modal-img {
-      width: 100%; border-radius: 12px; margin-bottom: 20px;
-      border: 1px solid var(--border);
-    }
-    .modal .modal-bullets { list-style: none; margin-bottom: 24px; }
-    .modal .modal-bullets li {
-      padding: 10px 0; border-bottom: 1px solid var(--border);
-      color: var(--muted); font-size: 14px; line-height: 1.6;
-      display: flex; gap: 10px; align-items: flex-start;
-    }
-    .modal .modal-bullets li::before {
-      content: ""; flex-shrink: 0; width: 6px; height: 6px;
-      margin-top: 8px; border-radius: 50%; background: var(--accent);
-    }
-    .modal .modal-doc {
-      border-top: 1px solid var(--border); padding-top: 20px; margin-top: 20px;
-    }
-    .modal .modal-doc h1,
-    .modal .modal-doc h2,
-    .modal .modal-doc h3,
-    .modal .modal-doc h4 {
-      font-family: "Space Grotesk", sans-serif;
-      margin-top: 20px; margin-bottom: 10px;
-    }
-    .modal .modal-doc h1 { font-size: 22px; }
-    .modal .modal-doc h2 { font-size: 18px; }
-    .modal .modal-doc h3 { font-size: 16px; }
-    .modal .modal-doc p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
-    .modal .modal-doc code {
-      background: rgba(255,255,255,.05); padding: 2px 6px; border-radius: 4px; font-size: 13px;
-    }
-    .modal .modal-doc pre {
-      background: rgba(255,255,255,.03); padding: 16px; border-radius: 8px;
-      overflow-x: auto; margin-bottom: 16px;
-    }
-    .modal .modal-doc pre code { background: none; padding: 0; }
-    .modal .modal-doc ul, .modal .modal-doc ol {
-      color: var(--muted); font-size: 14px; padding-left: 20px; margin-bottom: 12px;
-    }
-    .modal .modal-doc li { margin-bottom: 4px; line-height: 1.5; }
-    .modal .modal-doc table {
-      width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px;
-    }
-    .modal .modal-doc th, .modal .modal-doc td {
-      padding: 8px 12px; border: 1px solid var(--border); text-align: left; color: var(--muted);
-    }
-    .modal .modal-doc th { color: var(--ink); font-weight: 600; background: rgba(255,255,255,.03); }
 
     /* CTA / FOOTER */
     .cta-section { text-align: center; padding: 120px 24px 60px; }
@@ -705,19 +500,9 @@
     }
     .contact-link:hover { border-color: rgba(200,255,0,.2); color: var(--ink); }
 
-    /* ANIM UTILITIES */
-    .reveal { opacity: 0; transform: translateY(30px); }
-
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-      background: var(--card-bg); color: var(--ink);
-      padding: 14px 24px; border-radius: 999px;
-      border: 1px solid var(--border); font-size: 14px;
-      z-index: 300; opacity: 0; transition: opacity .3s;
-      backdrop-filter: blur(12px); pointer-events: none;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
     }
-    .toast.show { opacity: 1; }
   </style>
 </head>
 
@@ -734,11 +519,11 @@
         Andrew Porter
       </div>
       <div class="nav-links">
-        <a href="#work">Projects</a>
-        <a href="#platform">Platform</a>
+        <a href="#work">Latest work</a>
+        <a href="#platform">Professional work</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
-        <a href="#all-projects">All Work</a>
+        <a href="#all-projects">Public projects</a>
         <a href="#labs">Labs</a>
         <a href="consulting/">Consulting</a>
       </div>
@@ -757,7 +542,7 @@
       <div class="hero-content">
         <div class="hero-badge">
           <span class="dot"></span>
-          Staff Engineer &bull; Former Square &bull; 250+ Projects
+          Andrew Porter &bull; Staff Software Engineer
         </div>
 
         <h1 class="hero-title">
@@ -767,12 +552,12 @@
         </h1>
 
         <p class="hero-sub" id="heroSub">
-          Staff-level engineer and AI platform architect with nearly 20 years across enterprise SaaS, distributed systems, and production infrastructure. Former Square engineer on fleet-wide software distribution and telemetry; now building governed agent runtimes, scoped-permission models, and evaluation harnesses for compliance-sensitive business workflows.
+          I build AI platforms and distributed software. My recent public work includes software that finds tools in a photo, shares files over a local network, and tracks what AI applications spend.
         </p>
 
         <div class="hero-cta-row">
-          <a href="#platform" class="btn btn-primary">
-            Platform Work
+          <a href="#work" class="btn btn-primary">
+            See latest work
             <span class="btn-arrow">&#8594;</span>
           </a>
           <a href="#experience" class="btn btn-ghost">
@@ -795,119 +580,44 @@
     </section>
 
     <!-- MARQUEE - Top Technologies -->
-    <div class="marquee-section">
+    <div class="marquee-section" aria-hidden="true">
       <div class="marquee-track" id="marquee1"></div>
     </div>
 
     <!-- FEATURED PROJECTS -->
     <section class="section" id="work">
       <div class="section-header">
-        <div>
-          <p class="kicker">Selected Work</p>
-          <h2 class="section-title reveal">Featured<br>Projects</h2>
-        </div>
-        <p class="section-sub reveal">Agent platforms and evaluation infrastructure, enterprise distributed systems, and the serverless and .NET backbones underneath them.</p>
+        <h2 class="section-title reveal">Latest<br>Public Work</h2>
+        <p class="section-sub reveal">Recent GitHub projects in computer vision, local networking, and AI infrastructure.</p>
+      </div>
+      <div class="featured-grid" id="featuredProjects">
+        <p class="section-sub">Explore my <a class="project-link" href="https://github.com/mephisto83?tab=repositories">public repositories on GitHub &#8599;</a></p>
       </div>
     </section>
 
-    <div class="showcase-scroll" id="showcaseScroll"></div>
-
-    <!-- STATEMENT -->
-    <div class="statement" id="about">
-      <p class="statement-text reveal">
-        Building systems that turn <span class="highlight">complexity</span> into capability.
-      </p>
-      <p class="statement-sub reveal">
-        I turn ambiguous business requirements into safe, observable, reusable platforms that connect AI capabilities to real systems of record — where permissions, accurate data, approvals, auditability, and recovery all matter because the software drives real-world outcomes.
-      </p>
-    </div>
-
-    <!-- INFOGRAPHIC -->
-    <div class="infographic-section">
-      <picture>
-        <source srcset="images/andrewporter_infographic.webp" type="image/webp" />
-        <img src="images/andrewporter_infographic.jpg" alt="Andrew Porter — Engineer & AI Architect Infographic" loading="lazy" class="reveal" />
-      </picture>
-    </div>
-
-    <!-- PLATFORM CAPABILITIES -->
+    <!-- PROFESSIONAL WORK -->
     <section class="section" id="platform">
       <div class="section-header">
-        <div>
-          <p class="kicker">Systems Focus</p>
-          <h2 class="section-title reveal">Agent Platform<br>Engineering</h2>
-        </div>
-        <p class="section-sub reveal">Not chatbots layered onto a product — the shared runtime, context, action, trust, and evaluation infrastructure that lets AI safely operate real business functions.</p>
+        <h2 class="section-title reveal">Professional<br>Work</h2>
+        <p class="section-sub reveal">My recent work focuses on helping teams run, review, and improve AI-assisted workflows.</p>
       </div>
-
       <div class="cap-grid">
-        <div class="cap-card reveal">
-          <div class="cap-num">01</div>
-          <h4>Agent Runtime &amp; Durable Workflows</h4>
-          <p>Provider-agnostic tool-calling runtime (Anthropic, OpenAI, Groq) running a Reason-Act-Observe loop over 35+ registered tools, with automatic continuation on truncated responses. Long-running agent work executes on Fargate when tasks exceed Lambda timeouts, backed by leaseable job queues, durable run state, task records, and idempotent replay.</p>
-          <div class="cap-tags"><span>ReAct loop</span><span>Tool registry</span><span>Durable state</span><span>ECS/Fargate</span><span>Job leasing</span></div>
-        </div>
-
-        <div class="cap-card reveal">
-          <div class="cap-num">02</div>
-          <h4>Governed Actions &amp; Approvals</h4>
-          <p>Short-lived scoped task grants with tool allow-lists, capability sets, risk ceilings, tenant scoping, and expiry — separating what an agent is technically <em>capable</em> of from what it is <em>authorized</em> to do for a given user, role, and workflow. Everything not permitted routes to an approval inbox as a draft or review item, and every server surface fails closed.</p>
-          <div class="cap-tags"><span>Scoped grants</span><span>Approval inbox</span><span>Fail-closed gates</span><span>Human-in-the-loop</span><span>Audit trail</span></div>
-        </div>
-
-        <div class="cap-card reveal">
-          <div class="cap-num">03</div>
-          <h4>Evaluation &amp; Regression Harnesses</h4>
-          <p>An evaluation platform that generates scored eval cases from a problem domain, discovers a recursive skill hierarchy, sweeps model/prompt/temperature configurations per skill, emits typed TypeScript packages, and refines them against real-world performance. Hard verifiers and LLM judges score capability vs. reliability, and every new workflow ships with control, edge, boundary, must-refuse, idempotency, and clarification cases before it can graduate.</p>
-          <div class="cap-tags"><span>Eval case generation</span><span>Automated sweeps</span><span>Must-refuse suites</span><span>Scenario harness</span><span>Regression gates</span></div>
-        </div>
-
-        <div class="cap-card reveal">
-          <div class="cap-num">04</div>
-          <h4>Reliability Tiers &amp; Earned Autonomy</h4>
-          <p>Eval metrics feed a reliability gate that classifies every extractor, router, and workflow as trusted, assisted, review-only, or unsafe — using pass rate, capability/reliability gap, confidence flags, sample size, failure severity, human-correction rate, and regression count. The tier <em>caps</em> how aggressive an owner's approval mode may be. Autonomy is earned, never assumed.</p>
-          <div class="cap-tags"><span>Reliability policy</span><span>Autonomy ladder</span><span>Correction loop</span><span>Refinement triggers</span></div>
-        </div>
-
-        <div class="cap-card reveal">
-          <div class="cap-num">05</div>
-          <h4>Observability &amp; Run Analytics</h4>
-          <p>Typed activity events, converged run analytics, a replaceable projection store, a tenant-safe query gateway, run timelines, and live feeds — plus metered work units carrying model/provider usage, cost, status, entitlement, and audit reference per run. Complements fleet-scale production telemetry work on Square's device software distribution platform.</p>
-          <div class="cap-tags"><span>OpenTelemetry</span><span>Run timelines</span><span>Cost &amp; latency metering</span><span>Saved views</span><span>Trace drilldown</span></div>
-        </div>
-
-        <div class="cap-card reveal">
-          <div class="cap-num">06</div>
-          <h4>Systems-of-Record Integration</h4>
-          <p>An outbound delegated-authorization model — connected accounts as first-class revocable consent records with scope, credential custody, and revocation lifecycle — for CRM, calendar, payment, accounting, and field-service systems. Idempotent one-way sync through integration adapters, over a unified client with retry, token-bucket rate limiting, and shared auth across every provider.</p>
-          <div class="cap-tags"><span>OAuth2 / delegation</span><span>Idempotent sync</span><span>Adapter contracts</span><span>Rate limiting</span><span>Webhooks</span></div>
-        </div>
-
-        <div class="cap-card reveal">
-          <div class="cap-num">07</div>
-          <h4>Software Distribution &amp; Deployment</h4>
-          <p>Fleet-wide software distribution and telemetry for Square devices operating in merchants' hands, where a bad release affects businesses taking payments. Earlier, zero-downtime deployment and upgrade automation for enterprise ERP at Unit4. Today: Terraform-provisioned AWS estates, deployment reconciliation workers, and release gates.</p>
-          <div class="cap-tags"><span>Controlled rollout</span><span>Release telemetry</span><span>Failure diagnosis</span><span>Terraform / IaC</span><span>CI gates</span></div>
-        </div>
-
-        <div class="cap-card reveal">
-          <div class="cap-num">08</div>
-          <h4>Multi-Tenant SaaS Foundations</h4>
-          <p>Cognito/JWT auth with RBAC and passwordless magic-link flows, per-tenant isolation enforced down to the repository layer, tenant configuration and secret management with production-edit locks, versioned capability packs pinned into immutable per-tenant profiles, plus metering, budgets, entitlements, and billing.</p>
-          <div class="cap-tags"><span>Tenant isolation</span><span>RBAC</span><span>Capability packs</span><span>Entitlements</span><span>Metering &amp; budgets</span></div>
-        </div>
-
-        <div class="cap-card reveal">
-          <div class="cap-num">09</div>
-          <h4>Compliance-Sensitive Automation</h4>
-          <p>Insurance workflow automation across submission intake, COI and ACORD forms, loss runs, quote comparison, underwriting, endorsements, renewals, commissions, and claims FNOL — real documents, real customer communications, approvals, and external systems. Append-only evidence ledgers, policy-versioned trust snapshots, cost budgets, and graceful wind-down, with risky work queued for review rather than sent autonomously.</p>
-          <div class="cap-tags"><span>Document AI</span><span>Evidence ledger</span><span>Policy versioning</span><span>Budget enforcement</span><span>Review queues</span></div>
-        </div>
+        <article class="cap-card reveal">
+          <h3>AI workflow platforms</h3>
+          <p>I build systems that can carry a task across multiple steps and pause when a person needs to review a decision.</p>
+          <div class="cap-tags"><span>Workflow automation</span><span>Human review</span></div>
+        </article>
+        <article class="cap-card reveal">
+          <h3>Evaluation and reliability</h3>
+          <p>I build tests that help teams compare model behavior, catch regressions, and decide where a workflow needs closer supervision.</p>
+          <div class="cap-tags"><span>Model evaluation</span><span>Regression testing</span></div>
+        </article>
+        <article class="cap-card reveal">
+          <h3>Business software integration</h3>
+          <p>I connect AI-assisted workflows to existing business software so teams can route incoming documents, review exceptions, and see how each request was handled.</p>
+          <div class="cap-tags"><span>Systems integration</span><span>Observability</span></div>
+        </article>
       </div>
-
-      <p class="cap-note reveal">
-        <strong>Why this shape:</strong> the defensible layer is not the model — it is the governed workflow fabric around it. Structured contracts, scoped grants, approval boundaries, durable evidence, and evaluation-driven regression testing are what let an agent touch a system of record at all. The agent is the last step, not the first.
-      </p>
     </section>
 
     <!-- EXPERIENCE -->
@@ -924,18 +634,12 @@
         <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
           <div class="timeline-card">
-            <div class="timeline-company">Zachary Companies</div>
             <h4>Principal Engineer &amp; AI Platform Architect</h4>
-            <div class="timeline-meta">February 2026 &ndash; Present &bull; Minneapolis Metro, Remote</div>
+            <div class="timeline-meta">2026 &ndash; Present</div>
             <ul>
-              <li>Architect of a multi-tenant agentic-commerce platform: governed MCP gateway, scoped task grants, durable workflow runtime, approval inboxes, append-only evidence ledger, and owner-facing business portal</li>
-              <li>Built an evaluation-driven solver-optimization platform that generates eval cases, sweeps model and prompt configurations per skill, emits typed TypeScript packages, and refines them against real-world performance</li>
-              <li>Defined the reliability-tier model &mdash; trusted, assisted, review-only, unsafe &mdash; that binds how much autonomy any workflow may exercise, with must-refuse safety suites treated as first-class regression tests</li>
-              <li>Delivered compliance-sensitive insurance workflow automation: 15+ email-driven agents on a serverless SES/Lambda/SQS/DynamoDB pipeline, a long-running Fargate agent harness, and a 200+ endpoint multi-tenant API on Aurora PostgreSQL</li>
-              <li>Set cross-cutting architecture and interface contracts spanning ~60 repositories, and provide day-to-day technical leadership to the engineers building against them</li>
-              <li>Carry direct people-management responsibility &mdash; inherited an engineer on joining and own their direction, growth, and delivery alongside hands-on architecture work</li>
+              <li>Lead architecture for AI-assisted business workflows and help engineers turn product requirements into reliable software.</li>
+              <li>Build evaluation and review tools that help teams measure changes in behavior and decide when to involve a person.</li>
             </ul>
-            <div class="cap-tags" style="margin-top:14px"><span>TypeScript</span><span>AWS Lambda / Fargate</span><span>Aurora PostgreSQL</span><span>Terraform</span><span>MCP</span><span>React</span></div>
           </div>
         </div>
 
@@ -946,9 +650,7 @@
             <h4>Software Engineer</h4>
             <div class="timeline-meta">May 2021 &ndash; February 2026 &bull; Minnesota, United States</div>
             <ul>
-              <li>Maintained and evolved the fleet-wide software distribution and telemetry platform used to deploy updates across Square devices operating in merchants' hands</li>
-              <li>Worked on an internal tools team focused on controlled rollout, release visibility, failure diagnosis, and production reliability for operational endpoints where a bad release affects businesses taking payments</li>
-              <li>Built and supported observability into deployment health across a large, heterogeneous device fleet</li>
+              <li>Worked on software distribution and release telemetry for Square devices.</li>
             </ul>
             <div class="cap-tags" style="margin-top:14px"><span>Software distribution</span><span>Telemetry</span><span>Progressive rollout</span><span>Internal tooling</span><span>Production reliability</span></div>
           </div>
@@ -961,9 +663,7 @@
             <h4>Senior Software Engineer</h4>
             <div class="timeline-meta">June 2017 &ndash; May 2021 &bull; Greater Minneapolis-St. Paul Area</div>
             <ul>
-              <li>Developed customer-facing single-page applications for a mature, large-scale education SaaS platform</li>
-              <li>Built developer-focused internal tooling that measurably improved colleague throughput and product quality &mdash; the same developer-experience work that later became a platform specialty</li>
-              <li>Worked across both the customer-facing product surface and the internal platform supporting it</li>
+              <li>Built web applications for educators and developer tooling for the teams maintaining them.</li>
             </ul>
             <div class="cap-tags" style="margin-top:14px"><span>React</span><span>TypeScript</span><span>SPA architecture</span><span>Developer experience</span></div>
           </div>
@@ -976,11 +676,8 @@
             <h4>Senior Software Engineer</h4>
             <div class="timeline-meta">November 2012 &ndash; June 2017 &bull; International (Norway / Poland / Spain / Sweden)</div>
             <ul>
-              <li>Designed and implemented <strong>Wanda</strong>, a distributed digital assistant that aggregated functional business agents across an enterprise ERP &mdash; a multi-agent architecture with intent routing, conversation state, and per-domain handlers, years before the current LLM-agent wave</li>
-              <li>Architected it as microservices on Azure Service Fabric with ASP.NET Web API and OWIN, durable conversation and configuration state in Azure Table Storage, and Application Insights telemetry &mdash; 48,000+ lines of production C#</li>
-              <li>Solved enterprise-wide architecture and integration problems in the People Platform department, establishing reusable approaches rather than one-off solutions</li>
-              <li>Owned language-understanding (LUIS) strategy and trained engineering teams in Poland, Spain, Sweden, and Norway &mdash; setting technical direction across organizational and cultural boundaries</li>
-              <li>Automated deployment and upgrade paths so releases shipped without incurring downtime</li>
+              <li>Helped build Wanda, a digital assistant for enterprise software, and trained engineering teams across Europe.</li>
+              <li>Automated release and upgrade workflows.</li>
             </ul>
             <div class="cap-tags" style="margin-top:14px"><span>C# / .NET</span><span>ASP.NET Web API</span><span>Azure Service Fabric</span><span>Microsoft LUIS</span><span>Application Insights</span><span>Autofac</span></div>
           </div>
@@ -1044,37 +741,6 @@
       </div>
     </section>
 
-    <!-- STATS -->
-    <div class="stats-strip">
-      <div class="stat">
-        <div class="stat-num" data-count="19">0</div>
-        <div class="stat-label">Years Engineering</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" data-count="250" data-suffix="+">0</div>
-        <div class="stat-label">Projects Shipped</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" data-count="59">0</div>
-        <div class="stat-label">AI Platform Repos</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" data-count="4">0</div>
-        <div class="stat-label">Countries Trained Teams</div>
-      </div>
-    </div>
-
-    <!-- KEY ACHIEVEMENTS -->
-    <section class="section">
-      <div class="section-header">
-        <div>
-          <p class="kicker">Track Record</p>
-          <h2 class="section-title reveal">Key<br>Achievements</h2>
-        </div>
-      </div>
-      <ul class="achievements-list" id="achievementsList"></ul>
-    </section>
-
     <!-- SKILLS MATRIX -->
     <section class="section" id="skills">
       <div class="section-header">
@@ -1088,26 +754,20 @@
     </section>
 
     <!-- SECOND MARQUEE (reverse) -->
-    <div class="marquee-section">
+    <div class="marquee-section" aria-hidden="true">
       <div class="marquee-track" id="marquee2" style="animation-direction: reverse;"></div>
     </div>
 
-    <!-- ALL PROJECTS (lazy loaded) -->
+    <!-- PUBLIC PROJECTS -->
     <section class="section" id="all-projects">
       <div class="section-header">
-        <div>
-          <p class="kicker">Complete Portfolio</p>
-          <h2 class="section-title reveal">All<br>Projects</h2>
-        </div>
-        <p class="section-sub reveal">Every project from the full repository collection — filter by category, search by name or technology.</p>
+        <h2 class="section-title reveal">Public<br>Project Index</h2>
+        <p class="section-sub reveal">Search by project or technology, or browse all my <a class="project-link" href="https://github.com/mephisto83?tab=repositories">public repositories on GitHub &#8599;</a></p>
       </div>
-
-      <div class="filter-bar" id="filterBar">
-        <input type="text" class="search-box" id="searchBox" placeholder="Search projects, technologies..." />
-      </div>
-
+      <div class="filter-bar" id="filterBar"></div>
+      <input type="search" class="search-box" id="searchBox" aria-label="Search public projects" placeholder="Search projects or technology" hidden />
+      <p class="project-count" id="projectCount" role="status"></p>
       <div class="projects-grid" id="projectsGrid"></div>
-      <p id="projectCount" style="color:var(--muted);font-size:13px;margin-top:16px;text-align:center;"></p>
     </section>
 
     <!-- LABS & DEMOS -->
@@ -1162,7 +822,7 @@
         Let's Build<br><span class="accent-word">Together</span>
       </h2>
       <p class="cta-sub reveal">
-        Have an idea that needs building? See my client work and rates, or explore the code.
+        Have an idea that needs building? See what I offer, check my consulting rates, or explore my public projects.
       </p>
       <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
         <a href="consulting/" class="btn btn-primary reveal">
@@ -1197,457 +857,130 @@
           <a href="mailto:mephisto8335@gmail.com">Email</a>
           <a href="https://www.linkedin.com/in/andrew-porter-ba81a418" target="_blank">LinkedIn</a>
           <a href="https://github.com/mephisto83" target="_blank">GitHub</a>
-          <a href="index.html">Legacy Site</a>
         </div>
       </div>
     </footer>
 
   </main>
 
-  <!-- PROJECT DETAIL MODAL -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal" id="modal">
-      <button class="modal-close" id="modalClose">&times;</button>
-      <div id="modalContent"></div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div class="toast" id="toast"></div>
-
   <script>
-    /* ─── STATE ─── */
-    let SUMMARY = null;
-    let ALL_PROJECTS = null;
-    let currentFilter = 'All';
-    let searchQuery = '';
+    let projects = [];
+    let selectedCategory = 'All';
 
-    const CATEGORY_COLORS = {
-      'Full-Stack': '#c8ff00',
-      'Backend': '#22d3ee',
-      'Frontend': '#a78bfa',
-      'Tools': '#f97316',
-      'Library': '#f472b6',
-      'ML': '#fb923c',
-      'Data': '#34d399',
-      'Infrastructure': '#60a5fa',
-      'Other': '#94a3b8'
-    };
+    const searchBox = document.getElementById('searchBox');
+    const filterBar = document.getElementById('filterBar');
 
-    const CATEGORY_ICONS = {
-      'Full-Stack': '\u26A1', 'Backend': '\u2699', 'Frontend': '\uD83C\uDFA8',
-      'Tools': '\uD83D\uDD27', 'Library': '\uD83D\uDCDA', 'ML': '\uD83E\uDDE0',
-      'Data': '\uD83D\uDCCA', 'Infrastructure': '\u2601', 'Other': '\u2726'
-    };
-
-    /* ─── BOOT ─── */
-    async function boot() {
-      try {
-        const sumResp = await fetch('data/summary.json');
-        SUMMARY = await sumResp.json();
-
-        // Use real summary text if available
-        if (SUMMARY.overallSummary) {
-          const heroSub = document.getElementById('heroSub');
-          if (heroSub) heroSub.textContent = SUMMARY.overallSummary;
-        }
-
-        renderMarquees();
-        renderFeaturedProjects();
-        renderAchievements();
-        renderSkillsMatrix();
-        initAnimations();
-
-        // Lazy load all projects in background
-        const projResp = await fetch('data/projects.json');
-        ALL_PROJECTS = await projResp.json();
-        renderFilterBar();
-        renderProjectsPage();
-      } catch(err) {
-        console.error('Boot error:', err);
-      }
+    function escapeHtml(value) {
+      const characters = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+      return value.replace(/[&<>"]/g, character => characters[character]);
     }
 
-    boot();
-
-    /* ─── MARQUEE ─── */
-    function renderMarquees() {
-      // Pull real skills from the skills matrix
-      let allSkills = [];
-      if (SUMMARY && SUMMARY.skillsMatrix) {
-        const order = ['Full-Stack', 'ML', 'Backend', 'Frontend', 'Infrastructure', 'Tools', 'Library', 'Data'];
-        order.forEach(cat => {
-          if (SUMMARY.skillsMatrix[cat]) {
-            allSkills = allSkills.concat(SUMMARY.skillsMatrix[cat].slice(0, 4));
-          }
-        });
-      }
-      // Deduplicate
-      const seen = new Set();
-      allSkills = allSkills.filter(s => { const l = s.toLowerCase(); if (seen.has(l)) return false; seen.add(l); return true; });
-
-      const half = Math.ceil(allSkills.length / 2);
-      const topTech = allSkills.slice(0, half);
-      const topTech2 = allSkills.slice(half);
-
-      function buildMarquee(items) {
-        return (items.concat(items)).map(t =>
-          '<span class="marquee-item">' + esc(t) + ' <span class="marquee-sep"></span></span>'
-        ).join('');
-      }
-
-      document.getElementById('marquee1').innerHTML = buildMarquee(topTech.length ? topTech : ['TypeScript', 'Python', 'React', 'Node.js']);
-      document.getElementById('marquee2').innerHTML = buildMarquee(topTech2.length ? topTech2 : ['TensorFlow', 'Docker', 'Next.js', 'Redis']);
+    function projectTags(project) {
+      return [project.category, ...project.technologies].map((tag, index) =>
+        '<span class="tag' + (index === 0 ? ' tag-accent' : '') + '">' + escapeHtml(tag) + '</span>'
+      ).join('');
     }
 
-    /* ─── FEATURED PROJECTS ─── */
+    function projectLink(title, label, url) {
+      return '<a class="project-link" href="' + escapeHtml(url) + '" aria-label="' +
+        escapeHtml(title + ' — ' + label) + '">' + escapeHtml(label) + ' &#8599;</a>';
+    }
+
     function renderFeaturedProjects() {
-      const el = document.getElementById('showcaseScroll');
-      if (!SUMMARY || !SUMMARY.topProjects) return;
-
-      el.innerHTML = SUMMARY.topProjects.map(function(p) {
-        var icon = CATEGORY_ICONS[p.category] || '\u2726';
-        return '<div class="project-card reveal" data-repo="' + attr(p.repoName) + '">' +
-          '<span class="score-badge">\u2605 ' + p.impactScore + '/10</span>' +
-          '<div class="project-visual">' +
-            imgPicture(p.repoName, p.projectTitle, '', ' onerror="this.outerHTML=\'<span class=project-icon>' + icon + '</span>\'"') +
+      const featured = projects.filter(project => project.featured);
+      if (!featured.length) return;
+      document.getElementById('featuredProjects').innerHTML = featured.map(project =>
+        '<article class="project-card"><div class="project-body">' +
+          '<div class="project-tags">' + projectTags(project) + '</div>' +
+          '<h3>' + escapeHtml(project.title) + '</h3>' +
+          '<p>' + escapeHtml(project.description) + '</p>' +
+          '<div class="project-actions">' +
+            projectLink(project.title, 'View on GitHub', project.github) +
+            (project.link ? projectLink(project.title, project.link.label, project.link.url) : '') +
           '</div>' +
-          '<div class="project-body">' +
-            '<div class="project-tags">' +
-              '<span class="tag tag-accent">' + esc(p.category) + '</span>' +
-              p.techStack.slice(0,3).map(function(t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') +
-            '</div>' +
-            '<h3>' + esc(p.projectTitle) + '</h3>' +
-            '<p>' + esc(truncate(p.oneLiner, 120)) + '</p>' +
-            '<span class="project-link">View Details \u2192</span>' +
-          '</div>' +
-        '</div>';
-      }).join('');
+        '</div></article>'
+      ).join('');
+    }
 
-      // Add click handlers
-      el.querySelectorAll('.project-card').forEach(function(card) {
-        card.addEventListener('click', function() {
-          openProjectModal(card.dataset.repo, true);
+    function renderFilters() {
+      const categories = [...new Set(projects.map(project => project.category))].sort();
+      ['All', ...categories].forEach(category => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'filter-btn';
+        button.textContent = category;
+        button.setAttribute('aria-pressed', String(category === selectedCategory));
+        button.classList.toggle('active', category === selectedCategory);
+        button.addEventListener('click', () => {
+          selectedCategory = category;
+          filterBar.querySelectorAll('button').forEach(filter => {
+            const active = filter === button;
+            filter.setAttribute('aria-pressed', String(active));
+            filter.classList.toggle('active', active);
+          });
+          renderProjects();
         });
+        filterBar.append(button);
       });
     }
 
-    /* ─── ACHIEVEMENTS ─── */
-    function renderAchievements() {
-      var el = document.getElementById('achievementsList');
-      if (!SUMMARY || !SUMMARY.recommendedBullets) return;
-      el.innerHTML = SUMMARY.recommendedBullets.map(function(b) {
-        return '<li class="reveal">' + esc(b) + '</li>';
-      }).join('');
-    }
-
-    /* ─── SKILLS MATRIX ─── */
-    function renderSkillsMatrix() {
-      var el = document.getElementById('skillsGrid');
-      if (!SUMMARY || !SUMMARY.skillsMatrix) return;
-
-      var order = ['Full-Stack', 'ML', 'Backend', 'Frontend', 'Infrastructure', 'Tools', 'Library', 'Data', 'Other'];
-      el.innerHTML = order.filter(function(k) { return SUMMARY.skillsMatrix[k]; }).map(function(cat) {
-        var skills = SUMMARY.skillsMatrix[cat];
-        var shown = skills.slice(0, 18);
-        var extra = skills.length - shown.length;
-        var count = (SUMMARY.categoryCounts && SUMMARY.categoryCounts[cat]) || 0;
-        return '<div class="skill-card reveal">' +
-          '<div class="skill-card-header">' +
-            '<h4>' + esc(cat) + '</h4>' +
-            '<span class="skill-count">' + count + ' projects</span>' +
-          '</div>' +
-          '<div class="skill-pills">' +
-            shown.map(function(s) { return '<span class="skill-pill">' + esc(s) + '</span>'; }).join('') +
-            (extra > 0 ? '<span class="skill-pill" style="color:var(--accent);border-color:rgba(200,255,0,.2);">+' + extra + ' more</span>' : '') +
-          '</div>' +
-        '</div>';
-      }).join('');
-    }
-
-    /* ─── ALL PROJECTS (LAZY, FILTERABLE) ─── */
-    function renderFilterBar() {
-      if (!ALL_PROJECTS || !SUMMARY) return;
-
-      var cats = ['All'];
-      var zCount = ALL_PROJECTS.filter(function(p) { return p.g === 'Zachary-Companies'; }).length;
-      if (zCount > 0) cats.push('Zachary Companies');
-      var catKeys = Object.keys(SUMMARY.categoryCounts || {}).sort(function(a, b) {
-        return (SUMMARY.categoryCounts[b] || 0) - (SUMMARY.categoryCounts[a] || 0);
-      });
-      cats = cats.concat(catKeys);
-
-      var bar = document.getElementById('filterBar');
-      var searchBox = bar.querySelector('.search-box');
-      bar.innerHTML = '';
-
-      cats.forEach(function(c) {
-        var btn = document.createElement('button');
-        btn.className = 'filter-btn' + (c === currentFilter ? ' active' : '');
-        var cnt = c === 'All' ? ALL_PROJECTS.length : (c === 'Zachary Companies' ? zCount : (SUMMARY.categoryCounts[c] || 0));
-        btn.textContent = c + ' (' + cnt + ')';
-        btn.addEventListener('click', function() {
-          currentFilter = c;
-          updateFilters();
-        });
-        bar.appendChild(btn);
-      });
-      bar.appendChild(searchBox);
-    }
-
-    function getFilteredProjects() {
-      if (!ALL_PROJECTS) return [];
-      var list = ALL_PROJECTS;
-      if (currentFilter === 'Zachary Companies') {
-        list = list.filter(function(p) { return p.g === 'Zachary-Companies'; });
-      } else if (currentFilter !== 'All') {
-        list = list.filter(function(p) { return p.c === currentFilter; });
-      }
-      if (searchQuery) {
-        var q = searchQuery.toLowerCase();
-        list = list.filter(function(p) {
-          return p.t.toLowerCase().indexOf(q) !== -1 ||
-            p.r.toLowerCase().indexOf(q) !== -1 ||
-            p.o.toLowerCase().indexOf(q) !== -1 ||
-            (p.s && p.s.some(function(t) { return t.toLowerCase().indexOf(q) !== -1; }));
-        });
-      }
-      list.sort(function(a, b) { return b.i - a.i; });
-      return list;
-    }
-
-    function renderProjectsPage() {
-      if (!ALL_PROJECTS) return;
-      var grid = document.getElementById('projectsGrid');
-      var filtered = getFilteredProjects();
-      grid.innerHTML = '';
-
-      filtered.forEach(function(p) {
-        var card = document.createElement('div');
-        card.className = 'mini-card';
-        card.addEventListener('click', function() { openProjectModal(p.r, false); });
-        var color = CATEGORY_COLORS[p.c] || '#c8ff00';
-        card.innerHTML =
-          '<div class="mini-card-top">' +
-            '<h4>' + esc(p.t) + '</h4>' +
-            '<span class="mini-score" style="border-color:' + color + '40;color:' + color + '">\u2605' + p.i + '</span>' +
-          '</div>' +
-          '<p>' + esc(truncate(p.o, 100)) + '</p>' +
-          '<div class="mini-tech">' +
-            '<span style="border-color:' + color + '30;color:' + color + '">' + esc(p.c) + '</span>' +
-            (p.g === 'Zachary-Companies' ? '<span style="border-color:rgba(123,97,255,.4);color:#a78bfa">Zachary Companies</span>' : '') +
-            (p.s ? p.s.slice(0, 4).map(function(t) { return '<span>' + esc(t) + '</span>'; }).join('') : '') +
-          '</div>';
-        grid.appendChild(card);
+    function renderProjects() {
+      const query = searchBox.value.trim().toLowerCase();
+      const filtered = projects.filter(project => {
+        const terms = [project.title, project.description, project.category, ...project.technologies];
+        return (selectedCategory === 'All' || project.category === selectedCategory) &&
+          terms.join(' ').toLowerCase().includes(query);
       });
 
-      document.getElementById('projectCount').textContent =
-        'Showing ' + filtered.length + ' of ' + ALL_PROJECTS.length + ' projects';
-
-      // Apply scroll-based fade and kick off listener
-      applyGridScrollFade();
+      document.getElementById('projectsGrid').innerHTML = filtered.map(project =>
+        '<a class="mini-card" href="' + escapeHtml(project.github) + '">' +
+          '<h3>' + escapeHtml(project.title) + ' &#8599;</h3>' +
+          '<p>' + escapeHtml(project.description) + '</p>' +
+          '<div class="mini-tech">' + projectTags(project) + '</div>' +
+        '</a>'
+      ).join('');
+      document.getElementById('projectCount').textContent = filtered.length
+        ? 'Showing ' + filtered.length + ' of ' + projects.length + ' projects'
+        : 'No projects match your search.';
     }
 
-    function applyGridScrollFade() {
-      var grid = document.getElementById('projectsGrid');
-      var cards = grid.querySelectorAll('.mini-card');
-      var gridRect = grid.getBoundingClientRect();
-      var gridH = grid.clientHeight;
-      var fadeZone = 120; // px from top/bottom edges to fade
+    function renderSkills(skillsMatrix) {
+      document.getElementById('skillsGrid').innerHTML = Object.entries(skillsMatrix).map(([category, skills]) =>
+        '<div class="skill-card"><div class="skill-card-header"><h3>' + escapeHtml(category) +
+        '</h3></div><div class="skill-pills">' + skills.map(skill =>
+          '<span class="skill-pill">' + escapeHtml(skill) + '</span>'
+        ).join('') + '</div></div>'
+      ).join('');
 
-      cards.forEach(function(card) {
-        var cardRect = card.getBoundingClientRect();
-        // Position relative to the grid container
-        var top = cardRect.top - gridRect.top;
-        var bottom = cardRect.bottom - gridRect.top;
-        var opacity = 1;
-
-        if (bottom < 0 || top > gridH) {
-          opacity = 0;
-        } else if (top < fadeZone) {
-          opacity = Math.max(0, top / fadeZone);
-        } else if (bottom > gridH - fadeZone) {
-          opacity = Math.max(0, (gridH - bottom + fadeZone) / fadeZone);
-        }
-        card.style.opacity = Math.max(0.05, opacity);
+      const allSkills = [...new Set(Object.values(skillsMatrix).flat())];
+      const midpoint = Math.ceil(allSkills.length / 2);
+      [allSkills.slice(0, midpoint), allSkills.slice(midpoint)].forEach((skills, index) => {
+        document.getElementById('marquee' + (index + 1)).innerHTML =
+          [...skills, ...skills].map(skill => '<span class="marquee-item">' +
+            escapeHtml(skill) + ' <span class="marquee-sep"></span></span>').join('');
       });
     }
 
-    document.getElementById('projectsGrid').addEventListener('scroll', applyGridScrollFade);
-
-    function updateFilters() {
-      document.querySelectorAll('.filter-btn').forEach(function(b) {
-        var label = b.textContent.split(' (')[0];
-        b.classList.toggle('active', label === currentFilter);
-      });
-      renderProjectsPage();
+    async function getData(url) {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Unable to load ' + url);
+      return response.json();
     }
 
-    document.getElementById('searchBox').addEventListener('input', function(e) {
-      searchQuery = e.target.value;
-      renderProjectsPage();
-    });
+    getData('data/projects.json').then(data => {
+      projects = data;
+      renderFeaturedProjects();
+      renderFilters();
+      searchBox.hidden = false;
+      searchBox.addEventListener('input', renderProjects);
+      renderProjects();
+    }).catch(error => console.error(error));
 
-    /* ─── PROJECT MODAL ─── */
-    async function openProjectModal(repoName, isTopProject) {
-      var overlay = document.getElementById('modalOverlay');
-      var content = document.getElementById('modalContent');
-
-      // Find project data
-      var proj = null;
-      if (isTopProject && SUMMARY && SUMMARY.topProjects) {
-        proj = SUMMARY.topProjects.find(function(p) { return p.repoName === repoName; });
-      }
-      if (!proj && ALL_PROJECTS) {
-        var mini = ALL_PROJECTS.find(function(p) { return p.r === repoName; });
-        if (mini) {
-          proj = {
-            repoName: mini.r, projectTitle: mini.t, oneLiner: mini.o,
-            techStack: mini.s || [], impactScore: mini.i, category: mini.c,
-            bulletPoints: mini.b || [], highlights: mini.h || [],
-            github: mini.g, private: mini.v === 'private', repoPath: mini.u
-          };
-        }
-      }
-      if (!proj) return;
-
-      // Repo identity lives in data/projects.json; topProjects is a denormalized
-      // copy, so prefer the canonical record. repoPath is the real owner/repo path
-      // and is absent only for the sanitized zc-* slugs, which name no real repo.
-      var canon = ALL_PROJECTS && ALL_PROJECTS.find(function(p) { return p.r === repoName; });
-      var repoOwner = canon ? canon.g : proj.github;
-      var repoPath = canon ? canon.u : proj.repoPath;
-      var isPrivate = canon ? canon.v === 'private' : proj.private !== false;
-
-      var color = CATEGORY_COLORS[proj.category] || '#c8ff00';
-
-      var html = '<div class="modal-meta">' +
-        '<span class="tag tag-accent" style="border-color:' + color + '40;color:' + color + '">' + esc(proj.category) + '</span>' +
-        '<span class="tag" style="border-color:' + color + '40;color:' + color + '">\u2605 ' + proj.impactScore + '/10</span>' +
-        proj.techStack.slice(0, 6).map(function(t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') +
-      '</div>' +
-      '<h2>' + esc(proj.projectTitle) + '</h2>' +
-      '<p class="modal-oneliner">' + esc(proj.oneLiner) + '</p>' +
-      imgPicture(repoName, proj.projectTitle, 'modal-img', ' onerror="this.style.display=\'none\'"');
-
-      if (proj.bulletPoints && proj.bulletPoints.length) {
-        html += '<ul class="modal-bullets">' +
-          proj.bulletPoints.map(function(b) { return '<li>' + esc(b) + '</li>'; }).join('') +
-        '</ul>';
-      }
-
-      if (proj.highlights && proj.highlights.length) {
-        html += '<div style="margin-bottom:20px">' +
-          '<strong style="font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;">Highlights</strong>' +
-          '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px">' +
-            proj.highlights.map(function(h) { return '<span class="tag tag-accent">' + esc(h) + '</span>'; }).join('') +
-          '</div>' +
-        '</div>';
-      }
-
-      if (!isPrivate && repoPath) {
-        // Public: a link that actually resolves.
-        html += '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">' +
-          '<a href="https://github.com/' + esc(repoPath) + '" target="_blank" class="btn btn-primary" style="font-size:13px;padding:10px 18px;">' +
-            'View on GitHub \u2197' +
-          '</a>' +
-        '</div>';
-      } else {
-        // Private: show where the code really lives, as plain text \u2014 the URL is
-        // real but returns 404 for anyone without access, so it is not a link.
-        var privateLabel = repoOwner === 'Zachary-Companies'
-          ? '\ud83d\udd12 Private \u00b7 Zachary Companies'
-          : '\ud83d\udd12 Private repository';
-        html += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">' +
-          '<span class="tag" style="border-color:rgba(123,97,255,.35);color:#a78bfa;">' + privateLabel + '</span>' +
-          (repoPath
-            ? '<code style="font-size:12px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:5px 9px;">github.com/' + esc(repoPath) + '</code>' +
-              '<span style="font-size:12px;color:var(--muted);">not publicly accessible</span>'
-            : '<span style="font-size:12px;color:var(--muted);">repository name withheld</span>') +
-        '</div>';
-      }
-      html += '<div class="modal-doc" id="modalDoc">' +
-        '<p style="color:var(--muted);font-size:13px;">Loading documentation...</p>' +
-      '</div>';
-
-      content.innerHTML = html;
-      overlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
-
-      // Lazy load markdown documentation
-      try {
-        var resp = await fetch('data/docs/' + encodeURIComponent(repoName) + '.md');
-        if (resp.ok) {
-          var md = await resp.text();
-          var docEl = document.getElementById('modalDoc');
-          if (docEl && typeof marked !== 'undefined') {
-            docEl.innerHTML = '<h3 style="margin-bottom:12px;">Documentation</h3>' + marked.parse(md);
-          } else if (docEl) {
-            docEl.innerHTML = '<pre style="white-space:pre-wrap;font-size:13px;color:var(--muted)">' + esc(md) + '</pre>';
-          }
-        } else {
-          var docEl2 = document.getElementById('modalDoc');
-          if (docEl2) docEl2.innerHTML = '';
-        }
-      } catch(e) {
-        var docEl3 = document.getElementById('modalDoc');
-        if (docEl3) docEl3.innerHTML = '';
-      }
-    }
-
-    document.getElementById('modalClose').addEventListener('click', closeModal);
-    document.getElementById('modalOverlay').addEventListener('click', function(e) {
-      if (e.target === this) closeModal();
-    });
-    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
-
-    function closeModal() {
-      document.getElementById('modalOverlay').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    /* ─── HELPERS ─── */
-    // All 200 repo images compressed to WebP + JPG fallback
-    function imgSrc(repoName) {
-      var san = sanitize(repoName);
-      return 'images/repos/repo-' + san + '.webp';
-    }
-
-    function imgPicture(repoName, alt, cls, extra) {
-      var san = sanitize(repoName);
-      return '<picture>' +
-        '<source srcset="images/repos/repo-' + san + '.webp" type="image/webp" />' +
-        '<img src="images/repos/repo-' + san + '.jpg" alt="' + attr(alt) + '"' +
-        (cls ? ' class="' + cls + '"' : '') + ' loading="lazy"' +
-        (extra || '') + ' />' +
-      '</picture>';
-    }
-
-    function sanitize(s) {
-      if (!s) return '';
-      return s.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
-    }
-    function esc(s) {
-      if (!s) return '';
-      var d = document.createElement('div');
-      d.textContent = s;
-      return d.innerHTML;
-    }
-    function attr(s) {
-      if (!s) return '';
-      return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-    function truncate(s, n) {
-      return s && s.length > n ? s.slice(0, n) + '...' : s || '';
-    }
-    function toast(msg) {
-      var el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      setTimeout(function() { el.classList.remove('show'); }, 2500);
-    }
+    getData('data/summary.json').then(data => renderSkills(data.skillsMatrix))
+      .catch(error => console.error(error));
 
     /* ─── STARFIELD ─── */
+    const allowMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var canvas = document.getElementById("stars");
     var ctx0 = canvas.getContext("2d");
     var W, H, DPR, stars = [];
@@ -1685,7 +1018,7 @@
 
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
-    requestAnimationFrame(drawStars);
+    if (allowMotion) requestAnimationFrame(drawStars);
 
     /* ─── CURSOR GLOW ─── */
     var glow = document.getElementById("cursorGlow");
@@ -1700,70 +1033,22 @@
       glow.style.transform = "translate(" + gx + "px," + gy + "px) translate(-50%,-50%)";
       requestAnimationFrame(animateGlow);
     }
-    requestAnimationFrame(animateGlow);
+    if (allowMotion) requestAnimationFrame(animateGlow);
 
     /* ─── GSAP ANIMATIONS ─── */
-    function initAnimations() {
+    if (allowMotion && window.gsap && window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
-
-      // Hero entrance
       gsap.from(".hero-badge", { y: 20, opacity: 0, duration: .7, ease: "power3.out", delay: .1 });
       gsap.from(".hero-title .word", { y: 60, opacity: 0, duration: 1, ease: "power3.out", stagger: .1, delay: .2 });
       gsap.from(".hero-sub", { y: 20, opacity: 0, duration: .8, ease: "power2.out", delay: .5 });
-      // fromTo, not from: .btn's CSS `transition: all` fades the buttons out before a delayed from() reads its end values
-      gsap.fromTo(".hero-cta-row .btn", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: "power2.out", stagger: .08, delay: .6, clearProps: "transform,opacity" });
-
-      // Reveal on scroll
-      gsap.utils.toArray(".reveal").forEach(function(el) {
-        gsap.to(el, {
-          opacity: 1, y: 0, x: 0, duration: .8, ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 85%" }
+      gsap.fromTo(".hero-cta-row .btn", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .08, delay: .6, clearProps: "transform,opacity" });
+      gsap.utils.toArray(".reveal").forEach(element => {
+        gsap.from(element, {
+          y: 20, duration: .7, ease: "power3.out",
+          scrollTrigger: { trigger: element, start: "top 90%", once: true }
         });
-      });
-
-      // Stats counter
-      gsap.utils.toArray(".stat-num").forEach(function(el) {
-        var target = parseInt(el.dataset.count);
-        var suffix = el.dataset.suffix || "";
-        ScrollTrigger.create({
-          trigger: el, start: "top 85%", once: true,
-          onEnter: function() {
-            gsap.to({ val: 0 }, {
-              val: target, duration: 1.8, ease: "power2.out",
-              onUpdate: function() { el.textContent = Math.round(this.targets()[0].val) + suffix; }
-            });
-          }
-        });
-      });
-
-      // Project cards staggered reveal
-      gsap.utils.toArray(".project-card").forEach(function(card, i) {
-        gsap.to(card, {
-          opacity: 1, y: 0, duration: .7, ease: "power3.out",
-          delay: i * .1, scrollTrigger: { trigger: card, start: "top 90%" }
-        });
-      });
-
-      // Parallax statement
-      gsap.to(".statement-text", {
-        yPercent: -8, ease: "none",
-        scrollTrigger: { trigger: ".statement", start: "top bottom", end: "bottom top", scrub: true }
       });
     }
-
-    /* ─── SHOWCASE DRAG SCROLL ─── */
-    var scrollEl = document.getElementById("showcaseScroll");
-    var isDown = false, startX, scrollLeft;
-
-    scrollEl.addEventListener("mousedown", function(e) {
-      isDown = true; startX = e.pageX - scrollEl.offsetLeft; scrollLeft = scrollEl.scrollLeft;
-    });
-    scrollEl.addEventListener("mouseleave", function() { isDown = false; });
-    scrollEl.addEventListener("mouseup", function() { isDown = false; });
-    scrollEl.addEventListener("mousemove", function(e) {
-      if (!isDown) return; e.preventDefault();
-      scrollEl.scrollLeft = scrollLeft - (e.pageX - scrollEl.offsetLeft - startX) * 1.5;
-    });
   </script>
 </body>
 </html>

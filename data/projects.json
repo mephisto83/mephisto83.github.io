@@ -1,17 +1,5 @@
 [
   {
-    "title": "Tool Segmenter",
-    "description": "Finds individual tools in a photo of a drawer and returns their outlines so other software can locate or count them.",
-    "category": "Computer vision",
-    "technologies": [
-      "Python",
-      "FastAPI",
-      "OpenCV"
-    ],
-    "github": "https://github.com/mephisto83/tool-segmenter",
-    "featured": true
-  },
-  {
     "title": "Liminn",
     "description": "A desktop app for sending text and files directly between computers on the same network. Devices discover each other automatically.",
     "category": "Networking",
